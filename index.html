@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Bholu ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #fff1f2; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; animation: float 4s linear infinite; top: -10%; z-index: 1; }
+        @keyframes float { to { transform: translateY(110vh) rotate(360deg); } }
+        #noButton { position: absolute; transition: 0.2s; z-index: 50; }
+        .main-card { z-index: 20; position: relative; }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen">
+
+    <div class="main-card container text-center bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-xl w-[90%] max-w-sm border-2 border-pink-200">
+        <div id="content">
+            <img src="https://media.tenor.com/9C3B-G1-fbgAAAAM/bubu-dudu-bubu.gif" alt="Bubu Dudu" class="w-40 mx-auto mb-4 rounded-lg">
+            <h1 class="text-2xl font-extrabold text-rose-600 mb-8 leading-tight">Will you be mine forever, Bholu? ❤️</h1>
+            
+            <div class="flex justify-center gap-6 mt-4 relative h-16">
+                <button onclick="celebrate()" class="bg-gradient-to-r from-green-400 to-green-500 text-white px-10 py-3 rounded-full font-bold shadow-lg active:scale-95 transition">Yes!</button>
+                <button id="noButton" onmouseover="moveButton()" onclick="moveButton()" class="bg-gradient-to-r from-rose-400 to-rose-500 text-white px-10 py-3 rounded-full font-bold shadow-lg">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noButton');
+            // Keeps the button within the screen area
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const content = document.getElementById('content');
+            content.innerHTML = `
+                <img src="https://media.tenor.com/6Xp9n8_6J30AAAAM/bubu-dudu-panda-bear.gif" class="w-40 mx-auto mb-4 rounded-lg">
+                <h1 class="text-3xl font-black text-rose-600 animate-bounce">I Knew It! ❤️</h1>
+                <p class="text-rose-400 font-medium mt-2 text-lg">I Love You So Much!</p>
+            `;
+            // Start the heart rain
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('
